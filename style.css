@@ -1,0 +1,504 @@
+
+
+
+
+.video-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    overflow: hidden;
+}
+
+.video-background video {
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    object-fit: cover;
+}
+
+/*
+    ============================================================
+    HOW TO USE THIS FILE TO TEACH CSS:
+    ============================================================
+    This is an EXTERNAL stylesheet. It is linked from HTML files
+    using the <link rel="stylesheet" href="style.css"> tag in
+    the <head> section.
+
+    Why external CSS is better than inline styles:
+    - One file controls the look of ALL pages
+    - Change a color here, it updates everywhere
+    - HTML stays clean and readable
+    - Browsers cache the CSS file, so pages load faster
+
+    Each CSS block below is wrapped in comment markers.
+    You can comment out entire blocks by wrapping them in
+    a forward slash + asterisk pair at the start and end.
+
+    For example, to HIDE a block:
+        Start the block with:  slash asterisk
+        End the block with:    asterisk slash
+
+    Or simply wrap the entire block in a comment pair.
+    ============================================================
+*/
+
+
+/* ============================================================
+   BLOCK 1: CSS RESET & BASE STYLES
+   ============================================================
+   What this does:
+   - Removes default spacing that browsers add automatically
+   - Makes padding and border widths count INSIDE the element
+     instead of adding to its total size
+   - Sets a clean default font for the whole page
+
+   TRY: Comment this block out to see browser default styles
+   (ugly margins, different fonts, box sizing issues)
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    line-height: 1.6;
+}
+
+/* ==================== END BLOCK 1 ==================== */
+
+
+/* ============================================================
+   BLOCK 2: COLORS & BACKGROUND STYLES (CSS VARIABLES)
+   ============================================================
+   What this does:
+   - Defines color variables so we can reuse colors by name
+   - Sets the page background to a light gray
+   - Sets default text color to dark gray
+
+   CSS Variables (custom properties) let us change a color
+   in ONE place and it updates everywhere it's used.
+
+   TRY: Change --primary from #6366f1 to #ff6b6b to see
+   the whole theme change instantly!
+   ============================================================ */
+
+:root {
+    --primary: #6366f1;
+    --primary-dark: #4f46e5;
+    --secondary: #ec4899;
+    --dark: #1e293b;
+    --light: #f8fafc;
+    --gray: #64748b;
+    --white: #ffffff;
+    --red:#000000
+}
+
+body {
+    background-color: var(--primary-dark);
+    color: var(--dark);
+}
+
+/* ==================== END BLOCK 2 ==================== */
+
+
+/* ============================================================
+   BLOCK 3: NAVIGATION BAR LAYOUT
+   ============================================================
+   What this does:
+   - Turns the nav into a flex container so items sit in a row
+   - Pushes the menu links to the right (space-between)
+   - Adds padding inside the nav bar
+   - Fixes the nav to the top so it stays visible when scrolling
+
+   Flexbox is a system for laying out items in rows or columns.
+   justify-content: space-between pushes items to the edges.
+
+   TRY: Comment this out to see the nav items stack vertically
+   and lose their background/styling.
+   ============================================================ */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background-color: var(--primary-dark);
+    position: sticky;
+    top: 0;
+    /* z-index ensures nav stays on top of other elements */
+    z-index: 100;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+/* ==================== END BLOCK 3 ==================== */
+
+
+/* ============================================================
+   BLOCK 4: NAVIGATION LINK STYLES
+   ============================================================
+   What this does:
+   - Removes default underline from links
+   - Sets link color to dark gray
+   - Adds a smooth color transition on hover
+   - Changes link color to purple on hover
+
+   The "transition" property makes the color change smoothly
+   over 0.3 seconds instead of instantly.
+
+   TRY: Change transition from 0.3s to 2s to see the hover
+   effect become very slow and noticeable.
+   ============================================================ */
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--dark);
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--dark);
+}
+
+/* ==================== END BLOCK 4 ==================== */
+
+
+/* ============================================================
+   BLOCK 5: HERO SECTION LAYOUT & BACKGROUND
+   ============================================================
+   What this does:
+   - Centers text inside the hero section
+   - Adds large vertical padding (space above and below content)
+   - Creates a diagonal gradient background (purple to pink)
+   - Makes text white so it shows on the dark background
+
+   A gradient smoothly transitions between two or more colors.
+   "135deg" means the gradient goes at a 135-degree angle.
+
+   TRY: Change 135deg to 0deg to make the gradient horizontal.
+   ============================================================ */
+
+.hero {
+    text-align: center;
+    padding: 8rem 2rem;
+    background: linear-gradient(135deg, var(--primary), var(--secondary), var(--primary-dark));
+    color: var(--white);
+}
+
+/* ==================== END BLOCK 5 ==================== */
+
+
+/* ============================================================
+   BLOCK 6: HERO TYPOGRAPHY (TEXT STYLES)
+   ============================================================
+   What this does:
+   - Makes the main heading very large
+   - Adds space below the heading
+   - Makes the description text slightly bigger
+   - Limits description width so lines aren't too long to read
+   - Centers the description with auto margins
+
+   "rem" is a unit that scales with the browser's base font size.
+   1rem = the base size (usually 16px). 3.5rem is huge!
+
+   TRY: Remove the max-width from .hero p to see how hard
+   it becomes to read very long lines of text.
+   ============================================================ */
+
+.hero h1 {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.hero p {
+    font-size: 1.25rem;
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+    opacity: 0.9;
+}
+
+/* ==================== END BLOCK 6 ==================== */
+
+
+/* ============================================================
+   BLOCK 7: BUTTON STYLES
+   ============================================================
+   What this does:
+   - Makes buttons inline-block so padding works properly
+   - Adds padding inside buttons (space around text)
+   - Rounds the corners with border-radius
+   - Removes default border, sets white background
+   - Changes cursor to a pointer on hover
+   - Adds a subtle lift effect with transform and shadow
+
+   "transform: translateY(-2px)" moves the button up 2 pixels.
+   "box-shadow" adds a soft shadow underneath.
+
+   TRY: Remove the transform and box-shadow from .btn:hover
+   to see how flat and boring the hover effect becomes.
+   ============================================================ */
+
+.btn {
+    display: inline-block;
+    padding: 0.875rem 2rem;
+    border-radius: 50px;
+    border: none;
+    background-color: var(--white);
+    color: var(--primary);
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+}
+
+.btn-secondary:hover {
+    background-color: var(--white);
+    color: var(--primary);
+}
+
+/* ==================== END BLOCK 7 ==================== */
+
+
+/* ============================================================
+   BLOCK 8: SECTION SPACING & HEADINGS
+   ============================================================
+   What this does:
+   - Adds large top and bottom padding to each content section
+   - Centers section headings
+   - Makes section headings large with colored underline effect
+   - Limits section width and centers it on the page
+
+   "margin: 0 auto" is the classic way to center a block
+   element horizontally. The width must be set for it to work.
+
+   TRY: Remove margin: 0 auto from .container to see the
+   content hug the left side of the page.
+   ============================================================ */
+
+section {
+    padding: 5rem 2rem;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    margin-bottom: 3rem;
+    color: var(--dark);
+}
+
+.container {
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ==================== END BLOCK 8 ==================== */
+
+
+/* ============================================================
+   BLOCK 9: FEATURE CARDS GRID LAYOUT
+   ============================================================
+   What this does:
+   - Creates a 3-column grid for feature cards
+   - Sets equal gap between cards
+   - Centers the grid in its container
+
+   CSS Grid is perfect for creating rows and columns.
+   "repeat(3, 1fr)" means 3 equal-width columns.
+   "1fr" = 1 fraction of the available space.
+
+   TRY: Change repeat(3, 1fr) to repeat(2, 1fr) to see
+   the cards switch to a 2-column layout.
+   ============================================================ */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+/* ==================== END BLOCK 9 ==================== */
+
+
+/* ============================================================
+   BLOCK 10: INDIVIDUAL CARD STYLES
+   ============================================================
+   What this does:
+   - Gives each card a white background
+   - Rounds the corners
+   - Adds padding inside cards
+   - Centers text inside the card
+   - Adds a soft shadow for depth
+   - Adds a lift effect on hover
+
+   "rgba(0, 0, 0, 0.1)" is black with 10% opacity.
+   The 4th number is "alpha" (transparency).
+
+   TRY: Change border-radius from 12px to 0px to see
+   how sharp corners look compared to rounded ones.
+   ============================================================ */
+
+.card {
+    background-color: var(--white);
+    border-radius: 12px;
+    padding: 2.5rem 2rem;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+.card h3 {
+    color: var(--dark);
+    margin-bottom: 1rem;
+    font-size: 1.25rem;
+}
+
+.card p {
+    color: var(--gray);
+}
+
+/* ==================== END BLOCK 10 ==================== */
+
+
+/* ============================================================
+   BLOCK 11: ICON STYLES (COLORED CIRCLES)
+   ============================================================
+   What this does:
+   - Creates a colored circle behind each card icon
+   - Centers the icon inside the circle
+   - Uses flexbox to center the content both ways
+   - Sets a large font size for the emoji icons
+   - Adds space below the icon
+
+   "display: flex" with both justify-content and align-items
+   set to center is the best way to center something perfectly.
+
+   TRY: Change the background colors below to different
+   colors (e.g., red, green, blue) to see how they affect
+   the card look.
+   ============================================================ */
+
+.icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 1.5rem auto;
+    font-size: 1.75rem;
+}
+
+.icon-purple { background-color: #e0e7ff; }
+.icon-pink   { background-color: #fce7f3; }
+.icon-blue   { background-color: #dbeafe; }
+.icon-green  { background-color: #d1fae5; }
+.icon-orange { background-color: #ffedd5; }
+.icon-teal   { background-color: #ccfbf1; }
+
+/* ==================== END BLOCK 11 ==================== */
+
+
+/* ============================================================
+   BLOCK 12: FOOTER STYLES
+   ============================================================
+   What this does:
+   - Sets dark background for the footer
+   - Centers text
+   - Makes text light gray instead of white for softer look
+   - Adds padding
+
+   The footer uses a different background color to visually
+   separate it from the main content.
+
+   TRY: Comment this block out to see the footer lose its
+   dark background and blend into the page.
+   ============================================================ */
+
+footer {
+    background-color: var(--dark);
+    color: var(--gray);
+    text-align: center;
+    padding: 2rem;
+}
+
+/* ==================== END BLOCK 12 ==================== */
+
+
+/* ============================================================
+   BLOCK 13: RESPONSIVE DESIGN (MOBILE STYLES)
+   ============================================================
+   What this does:
+   - When screen is 768px wide or smaller, these rules activate
+   - Shrinks the hero heading
+   - Converts features grid to a single column
+   - Reduces section padding for smaller screens
+
+   This is how websites adapt to phones and tablets!
+   The rules INSIDE the media query override the normal rules
+   only when the condition (max-width: 768px) is true.
+
+   TRY: Resize your browser window to see these rules activate.
+   Or change 768px to 1200px to see mobile styles on desktop.
+   ============================================================ */
+
+@media (max-width: 768px) {
+    .hero h1 {
+        font-size: 2.25rem;
+    }
+
+    .features-grid {
+        grid-template-columns: 1fr;
+    }
+
+    section {
+        padding: 3rem 1.5rem;
+    }
+
+    .nav-links {
+        gap: 1rem;
+        font-size: 0.9rem;
+    }
+}
+
+/* ==================== END BLOCK 13 ==================== */

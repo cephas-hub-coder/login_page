@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <link rel="icon" type="image/png" href="brabus-1400-r-7680x4320-26414.jpg"/>
+  <title>Login Page</title>
+    <link rel="stylesheet" href="style.css" />
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: url('razer space.mp4') no-repeat center center fixed;
+      background-size: cover;
+      display: flex;  
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .login-box {
+      background: linear-gradient(red, rgba(255, 255, 255, 0.1), rgba(0, 0, 0, 0.3));
+      padding: 40px;
+      border-radius: 10px;
+      box-shadow: 1px 1px 10px rgba(0,0,0,0.2);
+      width: 300px;
+    }
+    .login-box h2 {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .login-box input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+    }
+    .login-box button {
+      width: 100%;
+      padding: 10px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .login-box button:hover {
+      background: #00b30c;
+    }
+    .message {
+      text-align: center;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="video-background">
+    <video autoplay muted loop>
+      <source src="razer space.mp4" type="video/mp4">
+    </video>
+  </div>
+  <div class="login-box">
+    <h2>Login</h2>
+    <input type="text" id="username" placeholder="Username" required>
+    <input type="password" id="password" placeholder="Password" required>
+    <button onclick="login()">Login</button>
+    <div class="message" id="message"></div>
+  </div>
+
+  <script>
+    // Predefined usernames and passwords
+    const users = {
+      "360": "360",
+      "cephas": "cephas",
+      "peniel": "peniel",
+      "nathaniel": "nathaniel"
+    };
+
+    function login() {
+      const username = document.getElementById("username").value;
+      const password = document.getElementById("password").value;
+      const message = document.getElementById("message");
+
+      if (users[username] && users[username] === password) {
+        message.style.color = "green";
+        message.textContent = "Welcome, " + username + "! Login successful.";
+        // Redirect or load another page
+        window.location.href = "might.be.cbs.html"; 
+      } else {
+        message.style.color = "red";
+        message.textContent = "Invalid username or password.";
+      }
+    }
+  </script>
+</body>
+</html>
